@@ -7,13 +7,13 @@ The entire system is built around three core services:
 ```mermaid
 graph TD;
     subgraph "User Interaction"
-        A[Client UI]
+        A Client UI 
     end
 
     subgraph "API Services"
-        B[Translation Service]
-        C[Glossary Service]
-        D[Standardization Service]
+        B Translation Service 
+        C Glossary Service 
+        D Standardization Service 
     end
     
     subgraph "AI Backend"
