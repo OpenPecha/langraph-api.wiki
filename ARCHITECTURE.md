@@ -5,28 +5,34 @@ The API is designed as a modular, multi-stage pipeline. This decoupled architect
 The entire system is built around three core services:
 
 ```mermaid
-graph TD;
-    subgraph "User Interaction"
-        A Client UI 
+graph TD
+
+    %% User Interaction Layer
+    subgraph User_Interaction["User Interaction"]
+        A[Client UI]
     end
 
-    subgraph "API Services"
-        B Translation Service 
-        C Glossary Service 
-        D Standardization Service 
+    %% API Services Layer
+    subgraph API_Services["API Services"]
+        B[Translation Service]
+        C[Glossary Service]
+        D[Standardization Service]
     end
-    
-    subgraph "AI Backend"
+
+    %% AI Backend Layer
+    subgraph AI_Backend["AI Backend"]
         E[Language Models]
     end
 
-    A -- "1. Translate Texts" --> B;
-    A -- "2. Extract Glossary" --> C;
-    A -- "3. Analyze & Apply Standards" --> D;
-    
-    B -- Calls --> E;
-    C -- Calls --> E;
-    D -- Calls --> E;
+    %% Connections
+    A -->|1. Translate Texts| B
+    A -->|2. Extract Glossary| C
+    A -->|3. Analyze & Apply Standards| D
+
+    B -->|Calls| E
+    C -->|Calls| E
+    D -->|Calls| E
+
 ```
 
 ---
